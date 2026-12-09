@@ -1,0 +1,355 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Kévin Joya — Product Engineer IA</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..700&amp;family=Hanken+Grotesk:wght@400;500;600&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+:root{scrollbar-color:#94452A #F1ECE4}
+.pf.pal-creme{--ground:#FBF5EC;--accent:#B8391A;--accent-h:#9A2E14;--accent2:#B8391A;--exp:#F6CFCB;--line:#EAD6C0;--chip:#F6DFC9}
+.pf.pal-blush{--ground:#FBF0EE;--accent:#B8344F;--accent-h:#9A2A41;--accent2:#B8344F;--exp:#F6CFCB;--line:#EFD3D0;--chip:#F7DEDB}
+.pf ::selection{background:#2A1710;color:#F1ECE4}
+.pf .dark ::selection,.pf .card-dark ::selection{background:#F2A93B;color:#1F1410}
+.pf{--ground:#F1ECE4;--accent:#2A1710;--accent-h:#94452A;--accent2:#94452A;--exp:#DCCAAE;--line:#DDD2C2;--chip:#E4DACB;accent-color:var(--accent);caret-color:var(--accent);container-type:inline-size;position:relative;background:var(--ground);color:#1F1410;font-family:'Hanken Grotesk',system-ui,sans-serif;line-height:1.55;-webkit-font-smoothing:antialiased}
+.pf *{box-sizing:border-box}
+:where(.pf) a{color:inherit;text-decoration:none}
+:where(.pf) :where(h1,h2,h3,p){margin:0}
+:where(.pf) :where(ul,ol){list-style:none;margin:0;padding:0}
+.pf a:focus-visible,.pf button:focus-visible{outline:3px solid #1F1410;outline-offset:3px}
+.pf .dark a:focus-visible,.pf .dark button:focus-visible{outline-color:#FFB08F}
+.wrap{max-width:1200px;margin-inline:auto;padding-inline:32px}
+.serif{font-family:'Bricolage Grotesque',system-ui,sans-serif;font-weight:600}
+.mono{font-family:'JetBrains Mono',ui-monospace,monospace;font-size:12px;font-weight:500;letter-spacing:.08em;text-transform:uppercase}
+.muted{color:#6B5648}
+.accent{color:var(--accent2)}
+.section{padding-block:clamp(64px,9cqi,112px)}
+.h2{font-family:'Bricolage Grotesque',system-ui,sans-serif;font-weight:600;font-size:clamp(32px,4.4cqi,44px);line-height:1.1;letter-spacing:-.02em;margin:0 0 clamp(32px,4cqi,48px);max-width:720px;text-wrap:balance}
+.skip{position:absolute;left:16px;top:-80px;z-index:20;background:#1F1410;color:#FBF5EC;padding:12px 20px;border-radius:999px;font-weight:600}
+.skip:focus{top:16px}
+.bar{position:sticky;top:0;z-index:15;background:color-mix(in srgb,var(--ground) 90%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.hdr{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-block:14px}
+.pf [id]{scroll-margin-top:84px}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.logo{display:inline-flex;align-items:center;gap:10px;font-family:'Bricolage Grotesque',system-ui,sans-serif;font-weight:600;font-size:22px;min-height:44px}
+.logo i{width:14px;height:14px;background:var(--accent);border-radius:4px}
+.nav{display:flex;align-items:center;gap:28px;font-size:15px;font-weight:500}
+.lnk{position:relative;padding:10px 0;transition:color .2s}
+.lnk::after{content:"";position:absolute;left:0;right:0;bottom:4px;height:2px;background:var(--accent2);transform:scaleX(0);transform-origin:left;transition:transform .2s}
+.lnk:hover{color:var(--accent2)}
+.lnk:hover::after,.lnk.is-active::after{transform:scaleX(1)}
+.lnk.is-active{color:var(--accent2)}
+.menu-btn{display:none;align-items:center;gap:8px;min-height:44px;padding:10px 18px;border-radius:999px;border:1.5px solid #1F1410;background:transparent;color:#1F1410;font:600 15px 'Hanken Grotesk',system-ui,sans-serif;cursor:pointer}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:12px 24px;border-radius:999px;border:1.5px solid transparent;font:600 15px 'Hanken Grotesk',system-ui,sans-serif;cursor:pointer;transition:background-color .2s,color .2s,transform .2s}
+.btn:hover{transform:translateY(-1px)}
+.btn .ico{transition:transform .2s}
+.btn:hover .ico{transform:translate(2px,-2px)}
+.btn-sm{min-height:44px;padding:10px 20px}
+.btn-main{background:var(--accent);color:#FFF8F0}
+.btn-main:hover{background:var(--accent-h)}
+.btn-ghost{border-color:#1F1410;color:#1F1410}
+.btn-ghost:hover{background:#1F1410;color:#FBF5EC}
+.btn-accent{background:#FF6B3D;color:#1F1410}
+.btn-accent:hover{background:#FFB08F}
+.btn-light{border-color:#FBF5EC;color:#FBF5EC}
+.btn-light:hover{background:#FBF5EC;color:#2A1710}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.chip{display:inline-flex;align-items:center;padding:6px 12px;border-radius:999px;background:var(--chip);color:#1F1410;font-size:13px;font-weight:500;line-height:1.3}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,440px);gap:48px;align-items:center;padding-block:48px 96px}
+.hero h1{font-family:'Bricolage Grotesque',system-ui,sans-serif;font-weight:600;font-size:clamp(40px,5.4cqi,64px);line-height:1.05;letter-spacing:-.025em;margin:0 0 24px;text-wrap:balance}
+.hl{background:#F2A93B;padding:0 8px;border-radius:8px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.lead{font-size:clamp(17px,1.5cqi,19px);color:#6B5648;margin-bottom:32px;max-width:520px}
+.venn{display:block;width:100%;max-width:440px;height:auto;justify-self:end;isolation:isolate}
+.venn circle{transform-box:fill-box;transform-origin:center;transition:transform .7s cubic-bezier(.16,1,.3,1)}
+.venn .c1{animation:v1 1.6s cubic-bezier(.16,1,.3,1) backwards}
+.venn .c2{animation:v2 1.6s .08s cubic-bezier(.16,1,.3,1) backwards}
+.venn .c3{animation:v3 1.6s .16s cubic-bezier(.16,1,.3,1) backwards}
+@keyframes v1{from{transform:translate(70px,43px) scale(.8)}}
+@keyframes v2{from{transform:translate(-70px,43px) scale(.8)}}
+@keyframes v3{from{transform:translate(0,-87px) scale(.8)}}
+.venn:hover .c1{transform:translate(-10px,-8px)}
+.venn:hover .c2{transform:translate(10px,-8px)}
+.venn:hover .c3{transform:translate(0,12px)}
+@media (prefers-reduced-motion:reduce){.venn circle{animation:none;transition:none}.pf *{scroll-behavior:auto}}
+.band{background:#FF6B3D;padding:20px 0}
+.band ul{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 36px;font-family:'Bricolage Grotesque',system-ui,sans-serif;font-weight:600;font-size:clamp(18px,1.8cqi,22px)}
+.dark{background:#2A1710;color:#FBF5EC}
+.grid{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr))}
+.grid-lg{grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:40px;position:relative}
+.steps::before{content:"";position:absolute;left:8px;right:0;top:8px;height:1px;background:#5A3A2B}
+.step{position:relative;padding-top:40px}
+.step::before{content:"";position:absolute;top:0;left:0;width:17px;height:17px;box-sizing:border-box;border-radius:50%;background:#2A1710;border:2px solid #F2A93B}
+.step h3{font-family:'Bricolage Grotesque',system-ui,sans-serif;font-weight:600;font-size:clamp(24px,2.2cqi,28px);margin:0 0 10px}
+.step p{color:#D9C3B0}
+.card{background:#FFFFFF;border:1px solid var(--line);border-radius:20px;padding:clamp(24px,3cqi,40px)}
+.card h3,.feat h3{font-family:'Bricolage Grotesque',system-ui,sans-serif;font-weight:600;font-size:26px;line-height:1.2;margin:8px 0 10px}
+.card p,.feat p{color:#6B5648;margin-bottom:16px}
+.feat{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:48px;align-items:center;padding-bottom:clamp(40px,5cqi,64px);margin-bottom:clamp(40px,5cqi,64px);border-bottom:1px solid var(--line)}
+.feat h3{font-size:clamp(30px,3cqi,36px)}
+.feat .desc{font-size:17px;margin-bottom:20px}
+.key{font-weight:700;color:#1F1410;background:linear-gradient(transparent 58%,#F2A93B 58%);-webkit-box-decoration-break:clone;box-decoration-break:clone;padding:0 2px}
+.arch{background:var(--chip);border-radius:16px;padding:28px;display:flex;flex-direction:column;gap:12px}
+.arch .box{background:#FFFFFF;border-radius:12px;padding:14px 16px;font-weight:600}
+.arch .box-dark{background:#2A1710;color:#FBF5EC;font-weight:400}
+.arch .arrow{display:flex;justify-content:center;color:var(--accent2)}
+.exp{background:var(--exp)}
+.list{display:grid;gap:10px;color:#3A2A20}
+.split{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px}
+.card-dark{background:#2A1710;border-color:#2A1710;color:#FBF5EC}
+.card .grp{display:flex;align-items:center;gap:10px;font-size:15px;font-weight:600;color:#FBF5EC;margin:24px 0 12px}
+.card .grp:first-of-type{margin-top:4px}
+.grp i{width:10px;height:10px;border-radius:50%;background:#FF6B3D}
+.grp i.dim{background:#8A6A58}
+.chip-hot{background:#FF6B3D}
+.chip-dim{background:#5A3A2B;color:#FBF5EC}
+.tl{border-top:1px solid var(--line)}
+.tl li{display:grid;grid-template-columns:140px max-content minmax(0,1fr);align-items:baseline;gap:4px 20px;padding:26px 0;border-bottom:1px solid var(--line)}
+.tl .co{font-family:'Bricolage Grotesque',system-ui,sans-serif;font-weight:600;font-size:clamp(24px,2.6cqi,32px);line-height:1.15;letter-spacing:-.015em}
+.tl .role{color:#6B5648}
+.contact{padding-top:clamp(80px,12cqi,160px)}
+.finale{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,340px);gap:56px;align-items:center}
+.contact h2{font-family:'Bricolage Grotesque',system-ui,sans-serif;font-weight:600;font-size:clamp(44px,7.4cqi,96px);line-height:1;letter-spacing:-.035em;text-wrap:balance}
+.contact .cta{margin-top:clamp(32px,4cqi,48px)}
+.venn-line{width:100%;height:auto}
+.foot{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-top:clamp(64px,9cqi,120px);padding-block:24px 32px;border-top:1px solid #5A3A2B;color:#D9C3B0}
+.lnk-light{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-weight:500;color:#FBF5EC;transition:color .2s}
+.lnk-light:hover{color:#FFB08F}
+.panel{position:absolute;inset:0;z-index:30;background:#2A1710;color:#FBF5EC}
+.panel .menu-btn{display:inline-flex;border-color:#FBF5EC;color:#FBF5EC}
+.panel-links a{display:flex;justify-content:space-between;align-items:center;min-height:64px;border-bottom:1px solid #5A3A2B;font-family:'Bricolage Grotesque',system-ui,sans-serif;font-weight:600;font-size:30px}
+.panel-links a span{color:#FFB08F;font-size:22px}
+@container (max-width:899px){
+.steps{grid-template-columns:minmax(0,1fr);gap:32px}
+.steps::before{left:8px;right:auto;top:8px;bottom:8px;width:1px;height:auto}
+.step{padding:0 0 0 44px}
+.step::before{top:6px}
+.steps::before{top:14px}
+.finale{grid-template-columns:minmax(0,1fr)}
+.venn-line{display:none}
+.hero{grid-template-columns:minmax(0,1fr);padding-block:32px 64px}
+.venn{max-width:320px;justify-self:center}
+.feat{grid-template-columns:minmax(0,1fr);gap:28px}
+}
+@container (max-width:767px){
+.nav{display:none}
+.menu-btn{display:inline-flex}
+.band ul{justify-content:center;gap:6px 22px}
+.cta .btn{width:100%}
+}
+@container (max-width:599px){
+.venn{max-width:260px}
+.split{grid-template-columns:minmax(0,1fr);gap:24px}
+.wrap{padding-inline:20px}
+.hdr{padding-block:12px}
+.tl li{grid-template-columns:minmax(0,1fr)}
+.tl .role{text-align:left}
+.panel-links a{font-size:28px}
+}
+</style>
+</helmet>
+<div class="pf {{ palClass }}">
+<a class="skip" href="#contenu">Aller au contenu</a>
+
+<div class="bar">
+<header class="wrap hdr">
+<a class="logo" href="#top"><i></i>Kévin Joya</a>
+<nav class="nav" aria-label="Navigation principale">
+<a class="lnk {{ act.approche }}" href="#approche" aria-current="{{ cur.approche }}">Approche</a>
+<a class="lnk {{ act.travaux }}" href="#travaux" aria-current="{{ cur.travaux }}">Travaux</a>
+<a class="lnk {{ act.expertise }}" href="#expertise" aria-current="{{ cur.expertise }}">Expertise</a>
+<a class="lnk {{ act.parcours }}" href="#parcours" aria-current="{{ cur.parcours }}">Parcours</a>
+<a class="btn btn-ghost btn-sm" href="#contact">Me contacter</a>
+</nav>
+<button class="menu-btn" type="button" aria-expanded="{{ expanded }}" aria-controls="menu-mobile" onClick="{{ toggle }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 8h16M4 16h16"></path></svg>Menu</button>
+</header>
+</div>
+
+<sc-if value="{{ open }}" hint-placeholder-val="{{ false }}">
+<div class="panel" id="menu-mobile">
+<div class="wrap">
+<div class="hdr">
+<a class="logo" href="#top" onClick="{{ close }}"><i style="background:#FF6B3D"></i>Kévin Joya</a>
+<button class="menu-btn" type="button" aria-expanded="true" aria-controls="menu-mobile" onClick="{{ close }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg>Fermer</button>
+</div>
+<nav aria-label="Navigation mobile">
+<ul class="panel-links" style="margin-top:16px">
+<li><a href="#approche" onClick="{{ close }}">Approche<span aria-hidden="true">01</span></a></li>
+<li><a href="#travaux" onClick="{{ close }}">Travaux<span aria-hidden="true">02</span></a></li>
+<li><a href="#expertise" onClick="{{ close }}">Expertise<span aria-hidden="true">03</span></a></li>
+<li><a href="#parcours" onClick="{{ close }}">Parcours<span aria-hidden="true">04</span></a></li>
+</ul>
+</nav>
+<div class="cta dark" style="margin-top:32px;background:transparent">
+<a class="btn btn-accent" href="https://www.linkedin.com/in/k%C3%A9vin-joya-5b6250133/" target="_blank" rel="noopener noreferrer">LinkedIn<svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"></path></svg><span class="sr-only"> (nouvel onglet)</span></a>
+<a class="btn btn-light" href="https://github.com/Kvin3324" target="_blank" rel="noopener noreferrer">GitHub<svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"></path></svg><span class="sr-only"> (nouvel onglet)</span></a>
+</div>
+</div>
+</div>
+</sc-if>
+
+<main id="contenu">
+<section class="wrap hero" id="top" aria-labelledby="hero-title">
+<div>
+<h1 id="hero-title">Je transforme des besoins produit en <span class="hl">plateformes IA</span> fiables, déployées en production.</h1>
+<p class="lead">Product Engineer IA : IA générative, agents, RAG et context engineering, avec un socle front solide en Vue, React et Next.js. Je cadre, je conçois, je livre.</p>
+<div class="cta"><a class="btn btn-main" href="#travaux">Voir mes travaux</a><a class="btn btn-ghost" href="#contact">Me contacter</a></div>
+</div>
+<svg class="venn" viewBox="0 0 440 440" aria-hidden="true" focusable="false">
+<circle class="c1" cx="160" cy="150" r="130" fill="#FF6B3D" style="mix-blend-mode:multiply"></circle>
+<circle class="c2" cx="300" cy="150" r="130" fill="#F2A93B" style="mix-blend-mode:multiply"></circle>
+<circle class="c3" cx="230" cy="280" r="130" fill="#D6456B" style="mix-blend-mode:multiply"></circle>
+<g font-family="Bricolage Grotesque, system-ui, sans-serif" font-weight="600" font-size="24" text-anchor="middle" fill="#1F1410">
+<text x="100" y="140">Produit</text>
+<text x="362" y="140">IA</text>
+<text x="230" y="392">Front</text>
+</g>
+<text x="230" y="206" text-anchor="middle" font-family="JetBrains Mono, monospace" font-weight="500" font-size="24" fill="#FBF5EC">PE</text>
+</svg>
+</section>
+
+<div class="band" aria-label="Domaines">
+<ul class="wrap">
+<li>IA générative</li><li>Agentic AI</li><li>Context engineering</li><li>RAG</li><li>Agent skills</li><li>Agentic coding</li>
+</ul>
+</div>
+
+<section class="dark section" id="approche" aria-labelledby="approche-title">
+<div class="wrap">
+<h2 class="h2" id="approche-title">Product Engineer, concrètement : du besoin à la prod.</h2>
+<ol class="steps">
+<li class="step"><h3>Cadrer</h3><p>Je pars du besoin, pas de la techno : backlog Jira, documentation Confluence, arbitrages.</p></li>
+<li class="step"><h3>Concevoir l’IA</h3><p>Context engineering, architecture RAG, prompt engineering, agents et skills réutilisables avec Claude Code, OpenCode et Kilo Code.</p></li>
+<li class="step"><h3>Livrer</h3><p>API FastAPI et PostgreSQL, front Next.js et TypeScript, Docker, Terraform, CI/CD GitLab.</p></li>
+<li class="step"><h3>Sécuriser</h3><p>DevSecOps intégré à la CI : Trivy, Gitleaks et Semgrep à chaque livraison.</p></li>
+</ol>
+</div>
+</section>
+
+<section class="wrap section" id="travaux" aria-labelledby="travaux-title">
+<h2 class="h2" id="travaux-title">Ce que j’ai construit.</h2>
+<article class="feat">
+<div>
+<p class="mono muted" style="margin:0">CELAD · 2026 – aujourd’hui</p>
+<h3>Celad Academy</h3>
+<p class="desc">Plateforme LMS agentique interne, enrichie d’IA générative et utilisée par <strong class="key">plus de 700 utilisateurs</strong>. Je porte le produit de bout en bout : besoins, backlog, architecture, déploiement.</p>
+<ul class="chips"><li class="chip">LLM</li><li class="chip">RAG</li><li class="chip">Agentic AI</li><li class="chip">Context engineering</li><li class="chip">Claude</li><li class="chip">FastAPI</li><li class="chip">Next.js</li><li class="chip">Terraform</li><li class="chip">GitLab CI</li></ul>
+</div>
+<div class="arch" role="img" aria-label="Architecture simplifiée : front Next.js, React et TypeScript, puis API FastAPI et PostgreSQL, puis couche IA : chunking, embeddings, recherche sémantique et Claude.">
+<span class="mono muted">Architecture simplifiée</span>
+<div class="box">Front · Next.js, React, TypeScript</div>
+<div class="arrow"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"></path></svg></div>
+<div class="box">API · FastAPI, PostgreSQL</div>
+<div class="arrow"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"></path></svg></div>
+<div class="box box-dark"><b>Couche IA</b><div style="font-size:14px;color:#D9C3B0;margin-top:4px">Chunking → embeddings → recherche sémantique → Claude</div></div>
+</div>
+</article>
+<div class="grid grid-lg">
+<article class="card">
+<p class="mono muted" style="margin:0">Ticket · 2024 – 2025</p>
+<h3>Ticket</h3>
+<p>J’ai créé une application de gestion budgétaire et porté le produit du front au marketing : Vue 3 et TypeScript, page de présentation en React, Google Ads, prospection de partenaires. MVP en production.</p>
+<ul class="chips"><li class="chip">Vue 3</li><li class="chip">Pinia</li><li class="chip">AWS</li><li class="chip">Appwrite</li></ul>
+</article>
+<article class="card">
+<p class="mono muted" style="margin:0">Ateme · 2025 – 2026</p>
+<h3>Migration vers la Composition API</h3>
+<p>Je pilote la réécriture de l’Options API vers Vue 3 et j’intègre les nouvelles vues depuis les maquettes, dans le respect du design system.</p>
+<ul class="chips"><li class="chip">Vue 3</li><li class="chip">Storybook</li><li class="chip">Jest</li><li class="chip">GraphQL</li></ul>
+</article>
+</div>
+</section>
+
+<section class="section exp" id="expertise" aria-labelledby="expertise-title">
+<div class="wrap">
+<h2 class="h2" id="expertise-title">Trois terrains, une même logique produit.</h2>
+<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr))">
+<article class="card card-dark">
+<h3 style="margin:0 0 16px">IA générative</h3>
+<p class="grp"><i></i>Spécialités</p>
+<ul class="chips"><li class="chip chip-hot">Agentic AI</li><li class="chip chip-hot">Context engineering</li><li class="chip chip-hot">RAG</li><li class="chip chip-hot">Agent skills</li><li class="chip chip-hot">Garde-fous anti-hallucination</li><li class="chip chip-hot">Évaluation (evals)</li></ul>
+<p class="grp"><i class="dim"></i>Outils &amp; expertise</p>
+<ul class="chips"><li class="chip chip-dim">LLM</li><li class="chip chip-dim">Prompt engineering</li><li class="chip chip-dim">Embeddings</li><li class="chip chip-dim">Sorties structurées JSON</li><li class="chip chip-dim">Few-shot</li><li class="chip chip-dim">Recherche sémantique</li><li class="chip chip-dim">Agentic coding</li><li class="chip chip-dim">Claude Code</li><li class="chip chip-dim">OpenCode</li><li class="chip chip-dim">Kilo Code</li><li class="chip chip-dim">GitHub Copilot</li></ul>
+</article>
+<article class="card split">
+<div><h3 style="margin:0 0 16px">Front et qualité</h3>
+<ul class="list"><li>Vue 2 et 3, Nuxt 2 et 3</li><li>React, Next.js, TypeScript</li><li>Pinia, Vuex, Redux</li><li>Vitest, Jest, Testing Library</li><li>Tailwind, SCSS, Figma</li></ul></div>
+<div><h3 style="margin:0 0 16px">Back et DevOps</h3>
+<ul class="list"><li>Python, FastAPI, PostgreSQL</li><li>Docker, Terraform, Ansible</li><li>GitLab CI/CD, DevSecOps</li><li>Scaleway, AWS, Appwrite</li></ul></div>
+</article>
+</div>
+</div>
+</section>
+
+<section class="wrap section" id="parcours" aria-labelledby="parcours-title">
+<h2 class="h2" id="parcours-title">Sept ans à livrer du produit.</h2>
+<ol class="tl">
+<li><span class="mono accent">2026 – auj.</span><span class="co">CELAD</span><span class="role">Product Engineer</span></li>
+<li><span class="mono accent">2025 – 2026</span><span class="co">Ateme</span><span class="role">Développeur front-end</span></li>
+<li><span class="mono accent">2024 – 2025</span><span class="co">Ticket</span><span class="role">Projet entrepreneurial perso</span></li>
+<li><span class="mono accent">2022 – 2024</span><span class="co">Ecoco2 / Udwi</span><span class="role">Développeur front-end</span></li>
+<li><span class="mono accent">2021 – 2022</span><span class="co">Bluecoders</span><span class="role">Développeur front-end</span></li>
+<li><span class="mono accent">2019</span><span class="co">Purchease</span><span class="role">Développeur full-stack</span></li>
+</ol>
+</section>
+</main>
+
+<footer class="dark contact" id="contact">
+<div class="wrap">
+<div class="finale">
+<div>
+<h2>Un produit IA à cadrer, construire ou livrer&#160;?</h2>
+<div class="cta">
+<a class="btn btn-accent" href="https://www.linkedin.com/in/k%C3%A9vin-joya-5b6250133/" target="_blank" rel="noopener noreferrer">Échanger sur LinkedIn<svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"></path></svg><span class="sr-only"> (nouvel onglet)</span></a>
+<a class="btn btn-light" href="https://github.com/Kvin3324" target="_blank" rel="noopener noreferrer">Voir mon GitHub<svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"></path></svg><span class="sr-only"> (nouvel onglet)</span></a>
+</div>
+</div>
+<svg class="venn-line" viewBox="0 0 440 440" aria-hidden="true" focusable="false"><circle cx="160" cy="150" r="128" fill="none" stroke="#FF6B3D" stroke-width="2"></circle><circle cx="300" cy="150" r="128" fill="none" stroke="#F2A93B" stroke-width="2"></circle><circle cx="230" cy="280" r="128" fill="none" stroke="#D6456B" stroke-width="2"></circle></svg>
+</div>
+<div class="foot">
+<p class="mono">© 2026 Kévin Joya</p>
+<a class="lnk-light" href="#top">Haut de page<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"></path></svg></a>
+</div>
+</div>
+</footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"menuOpen":{"editor":"boolean","default":false},"palette":{"editor":"enum","options":["Lin & cacao","Blush & framboise","Crème & terracotta"],"default":"Lin & cacao"},"$preview":{"width":1360,"height":4902}}'>
+const SECTIONS = ['approche', 'travaux', 'expertise', 'parcours'];
+class Component extends DCLogic {
+componentDidMount() {
+if (typeof IntersectionObserver === 'undefined') return;
+this.io = new IntersectionObserver((entries) => {
+entries.forEach((e) => { if (e.isIntersecting) this.setState({ active: SECTIONS.includes(e.target.id) ? e.target.id : null }); });
+}, { rootMargin: '-45% 0px -50% 0px' });
+['top', 'contact'].concat(SECTIONS).forEach((id) => { const el = document.getElementById(id); if (el) this.io.observe(el); });
+}
+componentWillUnmount() {
+if (this.io) this.io.disconnect();
+}
+renderVals() {
+const s = this.state || {};
+const open = s.open !== undefined ? s.open : !!this.props.menuOpen;
+const act = {};
+const cur = {};
+SECTIONS.forEach((k) => { act[k] = s.active === k ? 'is-active' : ''; cur[k] = s.active === k ? 'true' : undefined; });
+return {
+open: open,
+palClass: ({ 'Crème & terracotta': 'pal-creme', 'Blush & framboise': 'pal-blush' })[this.props.palette] || '',
+act: act,
+cur: cur,
+expanded: open ? 'true' : 'false',
+toggle: () => this.setState({ open: !open }),
+close: () => this.setState({ open: false })
+};
+}
+}
+</script>
+</body>
+</html>

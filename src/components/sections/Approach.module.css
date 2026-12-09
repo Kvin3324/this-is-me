@@ -1,0 +1,67 @@
+.steps {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 40px;
+}
+
+/* La ligne qui relie les étapes. */
+.steps::before {
+  content: '';
+  position: absolute;
+  top: 8px;
+  right: 0;
+  left: 8px;
+  height: 1px;
+  background: var(--line-dark);
+}
+
+.step {
+  position: relative;
+  padding-top: 40px;
+}
+
+/* Le point de chaque étape, posé sur la ligne. */
+.step::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 17px;
+  height: 17px;
+  border: 2px solid var(--amber);
+  border-radius: 50%;
+  background: var(--dark);
+}
+
+.title {
+  margin-bottom: 10px;
+  font-size: clamp(24px, 2.2vw, 28px);
+}
+
+.text {
+  color: var(--muted-dark);
+}
+
+@media (width < 900px) {
+  .steps {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 32px;
+  }
+
+  .steps::before {
+    top: 14px;
+    right: auto;
+    bottom: 8px;
+    width: 1px;
+    height: auto;
+  }
+
+  .step {
+    padding: 0 0 0 44px;
+  }
+
+  .step::before {
+    top: 6px;
+  }
+}

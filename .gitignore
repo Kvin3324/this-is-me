@@ -1,0 +1,10 @@
+node_modules
+dist
+.code-review-graph/
+.superpowers/
+.DS_Store
+*.local
+coverage
+.mcp.json
+.claude/
+dist-ssr

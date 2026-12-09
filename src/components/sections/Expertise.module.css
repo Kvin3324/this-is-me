@@ -1,0 +1,54 @@
+.section {
+  background: var(--exp);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr));
+  gap: 20px;
+}
+
+.title {
+  margin-bottom: 16px;
+  font-size: 26px;
+}
+
+.group + .group {
+  margin-top: 24px;
+}
+
+.groupLabel {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 4px 0 12px;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+
+.hot {
+  background: var(--orange);
+}
+
+.dim {
+  background: #8a6a58;
+}
+
+/* Deux colonnes quand la carte est assez large, une seule sinon. */
+.split {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+  gap: 24px 32px;
+}
+
+.list {
+  display: grid;
+  gap: 10px;
+  color: var(--text-soft);
+}

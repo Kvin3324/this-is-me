@@ -1,0 +1,33 @@
+:root {
+  /* Palette « Lin & cacao » */
+  --ground: #f1ece4;
+  --accent: #2a1710;
+  --accent-h: #94452a;
+  --accent2: #94452a;
+  --line: #ddd2c2;
+  --chip: #e4dacb;
+  --exp: #dccaae;
+
+  --text: #1f1410;
+  --muted: #6b5648;
+  --text-soft: #3a2a20;
+  --dark: #2a1710;
+  --light: #fbf5ec;
+  --white: #ffffff;
+
+  --orange: #ff6b3d;
+  --amber: #f2a93b;
+  --pink: #d6456b;
+  --peach: #ffb08f;
+  --line-dark: #5a3a2b;
+  --muted-dark: #d9c3b0;
+
+  /* Typographie */
+  --font-display: 'Bricolage Grotesque Variable', system-ui, sans-serif;
+  --font-body: 'Hanken Grotesk', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+
+  /* Mouvement */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --header-offset: 84px;
+}

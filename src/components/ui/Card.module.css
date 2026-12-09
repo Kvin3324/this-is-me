@@ -1,0 +1,11 @@
+.card {
+  padding: clamp(24px, 3vw, 40px);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: var(--white);
+}
+
+.card:global(.dark) {
+  border-color: var(--dark);
+  background: var(--dark);
+}

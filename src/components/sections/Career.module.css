@@ -1,0 +1,30 @@
+.timeline {
+  border-top: 1px solid var(--line);
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 140px max-content minmax(0, 1fr);
+  align-items: baseline;
+  gap: 4px 20px;
+  padding-block: 26px;
+  border-bottom: 1px solid var(--line);
+}
+
+.period {
+  color: var(--accent2);
+}
+
+.company {
+  font-family: var(--font-display);
+  font-size: clamp(24px, 2.6vw, 32px);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+}
+
+@media (width < 600px) {
+  .row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Portfolio — états interactifs</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..700&amp;family=Hanken+Grotesk:wght@400;500;600&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.st *{box-sizing:border-box}
+.st a{text-decoration:none}
+.cap{display:block;margin-top:10px;font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:#6B5648}
+.dk .cap{color:#D9C3B0}
+.row{display:grid;grid-template-columns:200px minmax(0,1fr);gap:24px;align-items:start;padding:24px 0;border-top:1px solid #DDD2C2}
+.row h2{margin:0;font-family:'Bricolage Grotesque',system-ui,sans-serif;font-weight:600;font-size:20px}
+.items{display:flex;flex-wrap:wrap;gap:24px 32px;align-items:flex-start}
+.b{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:12px 24px;border-radius:999px;border:1.5px solid transparent;font:600 15px 'Hanken Grotesk',system-ui,sans-serif}
+.main{background:#2A1710;color:#FFF8F0}.main.h{background:#94452A;transform:translateY(-1px)}
+.ghost{border-color:#1F1410;color:#1F1410}.ghost.h{background:#1F1410;color:#F1ECE4;transform:translateY(-1px)}
+.acc{background:#FF6B3D;color:#1F1410}.acc.h{background:#FFB08F;transform:translateY(-1px)}
+.lt{border-color:#F1ECE4;color:#F1ECE4}.lt.h{background:#F1ECE4;color:#2A1710;transform:translateY(-1px)}
+.f{outline:3px solid #1F1410;outline-offset:3px}
+.dk .f{outline-color:#FFB08F}
+.lnk{position:relative;display:inline-block;padding:10px 0;font:500 15px 'Hanken Grotesk',system-ui,sans-serif;color:#1F1410}
+.lnk.h{color:#94452A}
+.lnk.h::after{content:"";position:absolute;left:0;right:0;bottom:4px;height:2px;background:#94452A}
+.mb{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:10px 18px;border-radius:999px;border:1.5px solid #1F1410;background:transparent;color:#1F1410;font:600 15px 'Hanken Grotesk',system-ui,sans-serif}
+.dk .mb{border-color:#F1ECE4;color:#F1ECE4}
+.skip{display:inline-block;background:#1F1410;color:#F1ECE4;padding:12px 20px;border-radius:999px;font:600 15px 'Hanken Grotesk',system-ui,sans-serif}
+</style>
+</helmet>
+<div class="st" style="width:1100px;height:1120px;padding:56px;background:#F1ECE4;color:#1F1410;font-family:'Hanken Grotesk',system-ui,sans-serif;line-height:1.55">
+<h1 style="margin:0;font-family:'Bricolage Grotesque',system-ui,sans-serif;font-weight:600;font-size:40px;letter-spacing:-.02em">États interactifs</h1>
+<p style="margin:8px 0 32px;color:#6B5648">Survol, focus clavier (contour de 3 px), section en cours dans l’en-tête collant, menu mobile. Liens externes : icône flèche et « nouvel onglet » lu par les lecteurs d’écran. Transitions de 0,2 s, coupées si l’utilisateur réduit les animations.</p>
+
+<div class="row"><h2>Bouton principal</h2><div class="items">
+<div><span class="b main">Voir mes travaux</span><span class="cap">Repos</span></div>
+<div><span class="b main h">Voir mes travaux</span><span class="cap">Survol</span></div>
+<div><span class="b main f">Voir mes travaux</span><span class="cap">Focus clavier</span></div>
+<div><span class="b ghost">Me contacter</span><span class="cap">Contour · repos</span></div>
+<div><span class="b ghost h">Me contacter</span><span class="cap">Contour · survol</span></div>
+<div><span class="b ghost f">Me contacter</span><span class="cap">Contour · focus</span></div>
+</div></div>
+
+<div class="row dk" style="background:#2A1710;color:#F1ECE4;border-radius:20px;padding:24px;border-top:0;margin:8px 0"><h2>Sur fond sombre</h2><div class="items">
+<div><span class="b acc">Échanger sur LinkedIn<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"></path></svg></span><span class="cap">Repos</span></div>
+<div><span class="b acc h">Échanger sur LinkedIn<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"></path></svg></span><span class="cap">Survol</span></div>
+<div><span class="b lt">Voir mon GitHub<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"></path></svg></span><span class="cap">Repos</span></div>
+<div><span class="b lt h">Voir mon GitHub<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"></path></svg></span><span class="cap">Survol</span></div>
+<div><span class="b lt f">Voir mon GitHub<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"></path></svg></span><span class="cap">Focus clavier</span></div>
+</div></div>
+
+<div class="row"><h2>Liens du menu</h2><div class="items">
+<div><span class="lnk">Approche</span><span class="cap">Repos</span></div>
+<div><span class="lnk h">Approche</span><span class="cap">Survol · soulignement animé</span></div>
+<div><span class="lnk f" style="border-radius:4px">Approche</span><span class="cap">Focus clavier</span></div>
+<div><span class="lnk h">Travaux</span><span class="cap">Section en cours · aria-current</span></div>
+</div></div>
+
+<div class="row"><h2>Bouton Menu (mobile)</h2><div class="items">
+<div><span class="mb"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 8h16M4 16h16"></path></svg>Menu</span><span class="cap">Fermé · aria-expanded false</span></div>
+<div class="dk" style="background:#2A1710;border-radius:14px;padding:12px"><span class="mb"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg>Fermer</span><span class="cap">Ouvert · Échap ferme</span></div>
+</div></div>
+
+<div class="row"><h2>Accessibilité</h2><div class="items">
+<div><span class="skip f">Aller au contenu</span><span class="cap">Lien d’évitement · visible au premier Tab</span></div>
+</div></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1100,"height":1120}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>
