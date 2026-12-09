@@ -1,0 +1,88 @@
+.venn {
+  display: block;
+  justify-self: end;
+  width: 100%;
+  max-width: 440px;
+  height: auto;
+  isolation: isolate;
+}
+
+.venn circle {
+  mix-blend-mode: multiply;
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: transform 0.7s var(--ease-out);
+}
+
+.c1 {
+  animation: assemble-1 1.6s var(--ease-out) backwards;
+}
+
+.c2 {
+  animation: assemble-2 1.6s 0.08s var(--ease-out) backwards;
+}
+
+.c3 {
+  animation: assemble-3 1.6s 0.16s var(--ease-out) backwards;
+}
+
+@keyframes assemble-1 {
+  from {
+    transform: translate(70px, 43px) scale(0.8);
+  }
+}
+
+@keyframes assemble-2 {
+  from {
+    transform: translate(-70px, 43px) scale(0.8);
+  }
+}
+
+@keyframes assemble-3 {
+  from {
+    transform: translate(0, -87px) scale(0.8);
+  }
+}
+
+.venn:hover .c1 {
+  transform: translate(-10px, -8px);
+}
+
+.venn:hover .c2 {
+  transform: translate(10px, -8px);
+}
+
+.venn:hover .c3 {
+  transform: translate(0, 12px);
+}
+
+.label,
+.core {
+  font-size: 24px;
+  text-anchor: middle;
+}
+
+.label {
+  fill: var(--text);
+  font-family: var(--font-display);
+  font-weight: 600;
+}
+
+.core {
+  fill: var(--light);
+  font-family: var(--font-mono);
+  font-weight: 500;
+}
+
+@media (width < 900px) {
+  .venn {
+    justify-self: center;
+    max-width: 320px;
+  }
+}
+
+@media (width < 600px) {
+  .venn {
+    max-width: 260px;
+  }
+}

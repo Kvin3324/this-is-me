@@ -1,0 +1,61 @@
+.contact {
+  padding-top: clamp(80px, 12vw, 160px);
+}
+
+.finale {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 340px);
+  gap: 56px;
+  align-items: center;
+}
+
+.title {
+  font-size: clamp(44px, 7.4vw, 96px);
+  line-height: 1;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+
+.actions {
+  margin-top: clamp(32px, 4vw, 48px);
+}
+
+.venn {
+  width: 100%;
+  height: auto;
+}
+
+.foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin-top: clamp(64px, 9vw, 120px);
+  padding-block: 24px 32px;
+  border-top: 1px solid var(--line-dark);
+  color: var(--muted-dark);
+}
+
+.top {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  color: var(--light);
+  font-weight: 500;
+  transition: color 0.2s;
+}
+
+.top:hover {
+  color: var(--peach);
+}
+
+@media (width < 900px) {
+  .finale {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .venn {
+    display: none;
+  }
+}

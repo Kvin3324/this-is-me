@@ -1,0 +1,8 @@
+.title {
+  max-width: 720px;
+  margin-bottom: clamp(32px, 4vw, 48px);
+  font-size: clamp(32px, 4.4vw, 44px);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
