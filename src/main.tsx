@@ -1,3 +1,4 @@
+import { inject } from '@vercel/analytics'
 import { StrictMode } from 'react'
 import { createRoot, hydrateRoot } from 'react-dom/client'
 import '@fontsource-variable/bricolage-grotesque/opsz.css'
@@ -30,6 +31,9 @@ const app = (
 // En production, la page arrive déjà rendue (prérendu) : React s'y raccroche.
 if (prerendered) hydrateRoot(root, app)
 else createRoot(root).render(app)
+
+// Mesure d'audience Vercel, sans cookie. En développement, rien n'est envoyé.
+inject()
 
 // Défilement doux à partir du premier clic : une page ouverte sur une ancre s'y place d'emblée.
 document.addEventListener('click', () => html.classList.add('smooth'), { once: true })
