@@ -7,13 +7,14 @@ import { Header } from './components/sections/Header'
 import { Hero } from './components/sections/Hero'
 import { Keywords } from './components/sections/Keywords'
 import { Work } from './components/sections/Work'
-import { content } from './data/content'
+import { useContent } from './i18n/LocaleContext'
 
 export default function App() {
+  const { ui } = useContent()
   return (
     <>
       <a className={styles.skip} href="#contenu">
-        {content.ui.skip}
+        {ui.skip}
       </a>
       <Header />
       <main id="contenu" tabIndex={-1} className={styles.main}>

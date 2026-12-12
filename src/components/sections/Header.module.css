@@ -37,6 +37,12 @@
   background: var(--orange);
 }
 
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
 .nav {
   display: flex;
   align-items: center;
@@ -124,6 +130,12 @@
   margin-block: 32px;
 }
 
+@media (width < 900px) {
+  .nav {
+    gap: 18px;
+  }
+}
+
 @media (width < 768px) {
   .nav {
     display: none;
@@ -141,5 +153,24 @@
 
   .panelLinks a {
     font-size: 28px;
+  }
+}
+
+@media (width < 360px) {
+  .header {
+    gap: 8px;
+  }
+
+  .actions {
+    gap: 2px;
+  }
+
+  .logo {
+    gap: 8px;
+    font-size: 19px;
+  }
+
+  .menuButton {
+    padding-inline: 12px;
   }
 }

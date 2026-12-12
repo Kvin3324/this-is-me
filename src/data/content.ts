@@ -1,5 +1,5 @@
 /**
- * Source unique de tous les textes du site.
+ * Textes français et structure commune à toutes les langues (anglais : content.en.ts).
  * Typographie française : espace insécable (U+00A0) avant « : » et « ? ».
  */
 
@@ -45,6 +45,9 @@ export interface Career {
   role: string
 }
 
+/** Ancres des sections, identiques dans toutes les langues. */
+export const SECTION_IDS: readonly SectionId[] = ['approche', 'travaux', 'expertise', 'parcours']
+
 export const KEY_FACT_MARKER = '{keyFact}'
 
 export const content = {
@@ -57,6 +60,27 @@ export const content = {
     },
     github: { label: 'GitHub', href: 'https://github.com/Kvin3324' },
   } satisfies Record<string, ExternalLink>,
+
+  /** Balises de la page et aperçu de partage (voir Head.tsx). */
+  meta: {
+    title: 'Kévin Joya — Product Engineer IA',
+    description:
+      'Kévin Joya, Product Engineer IA\u00A0: IA générative, agents, RAG et context engineering, avec un socle front en Vue, React et Next.js.',
+    shareDescription:
+      'Je transforme des besoins produit en plateformes IA fiables, déployées en production.',
+    imageAlt:
+      'Kévin Joya, Product Engineer IA\u00A0: trois cercles Produit, IA et Front qui se recoupent.',
+    jobTitle: 'Product Engineer IA',
+    knowsAbout: [
+      'IA générative',
+      'Agentic AI',
+      'RAG',
+      'Context engineering',
+      'React',
+      'Vue',
+      'Next.js',
+    ],
+  },
 
   nav: [
     { id: 'approche', label: 'Approche' },
@@ -77,11 +101,10 @@ export const content = {
   },
 
   hero: {
-    before: 'Je transforme des besoins produit en ',
-    highlight: 'plateformes IA',
-    after: ' fiables, déployées en production.',
+    title: 'Je transforme des besoins produit en plateformes IA fiables, déployées en production.',
     lead: 'Product Engineer IA\u00A0: IA générative, agents, RAG et context engineering, avec un socle front solide en Vue, React et Next.js. Je cadre, je conçois, je livre.',
     primary: 'Voir mes travaux',
+    venn: { product: 'Produit', ai: 'IA', front: 'Front' },
   },
 
   keywords: {
@@ -231,3 +254,6 @@ export const content = {
     copyright: '© 2026 Kévin Joya',
   },
 }
+
+/** Structure que chaque langue doit remplir en entier. */
+export type Content = typeof content

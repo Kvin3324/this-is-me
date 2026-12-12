@@ -1,10 +1,9 @@
-import { content } from '../../data/content'
+import { useContent } from '../../i18n/LocaleContext'
 import { cx } from '../../utils/cx'
 import styles from './Keywords.module.css'
 
-const { keywords } = content
-
 export function Keywords() {
+  const { keywords } = useContent()
   return (
     <div className={styles.band}>
       <ul className={cx('wrap', styles.list)} aria-label={keywords.label}>

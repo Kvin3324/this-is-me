@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react'
-import { content } from '../../data/content'
+import { useContent } from '../../i18n/LocaleContext'
 import { cx } from '../../utils/cx'
 import styles from './Button.module.css'
 import { Icon } from './Icon'
@@ -15,6 +15,7 @@ interface ButtonProps {
 }
 
 export function Button({ href, variant, size, external = false, onClick, children }: ButtonProps) {
+  const { ui } = useContent()
   return (
     <a
       className={cx(styles.btn, styles[variant], size && styles[size])}
@@ -27,7 +28,7 @@ export function Button({ href, variant, size, external = false, onClick, childre
       {external && (
         <>
           <Icon name="external" className={styles.icon} />
-          <span className="sr-only">{content.ui.newTab}</span>
+          <span className="sr-only">{ui.newTab}</span>
         </>
       )}
     </a>

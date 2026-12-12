@@ -16,14 +16,6 @@
   text-wrap: balance;
 }
 
-.highlight {
-  padding: 0 8px;
-  border-radius: 8px;
-  background: var(--amber);
-  -webkit-box-decoration-break: clone;
-  box-decoration-break: clone;
-}
-
 .lead {
   max-width: 520px;
   margin-bottom: 32px;
