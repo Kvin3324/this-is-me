@@ -1,0 +1,22 @@
+.switch {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  border-radius: 999px;
+  font: 600 15px/1.2 var(--font-body);
+  transition:
+    background-color 0.2s,
+    color 0.2s;
+}
+
+.switch:hover {
+  background: var(--chip);
+  color: var(--accent2);
+}
+
+:global(.dark) .switch:hover {
+  background: var(--line-dark);
+  color: var(--light);
+}

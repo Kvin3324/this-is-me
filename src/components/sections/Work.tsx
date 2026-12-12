@@ -1,16 +1,13 @@
-import { content, KEY_FACT_MARKER } from '../../data/content'
+import { KEY_FACT_MARKER } from '../../data/content'
+import { useContent } from '../../i18n/LocaleContext'
 import { Card } from '../ui/Card'
 import { ChipList } from '../ui/ChipList'
 import { Icon } from '../ui/Icon'
 import { Section } from '../ui/Section'
 import styles from './Work.module.css'
 
-const { work } = content
-const { featured } = work
-const [textBefore, textAfter] = featured.text.split(KEY_FACT_MARKER)
-
 function Architecture() {
-  const { label, summary, layers, ai } = featured.architecture
+  const { label, summary, layers, ai } = useContent().work.featured.architecture
   return (
     <div className={styles.arch} role="img" aria-label={summary}>
       <span className="mono muted">{label}</span>
@@ -29,6 +26,10 @@ function Architecture() {
 }
 
 export function Work() {
+  const { work } = useContent()
+  const { featured } = work
+  const [textBefore, textAfter] = featured.text.split(KEY_FACT_MARKER)
+
   return (
     <Section id="travaux" title={work.title}>
       <article className={styles.featured}>

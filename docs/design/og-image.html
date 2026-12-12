@@ -1,0 +1,28 @@
+<!doctype html>
+<!--
+  Source des images de partage, 1200 × 630.
+  Français : og-image.html, vers public/og-image.png
+  Anglais : og-image.html?lang=en, vers public/og-image-en.png
+  Depuis la racine du dépôt, après npm install :
+  chrome --headless --allow-file-access-from-files --hide-scrollbars --window-size=1200,630
+    --screenshot=public/og-image.png "file://$PWD/docs/design/og-image.html"
+-->
+<meta charset="utf-8" /><title>Image de partage</title><style>
+@font-face{font-family:B;src:url(../../node_modules/@fontsource-variable/bricolage-grotesque/files/bricolage-grotesque-latin-opsz-normal.woff2);font-weight:200 800}
+@font-face{font-family:J;src:url(../../node_modules/@fontsource/jetbrains-mono/files/jetbrains-mono-latin-500-normal.woff2)}
+*{margin:0;box-sizing:border-box}body{width:1200px;height:630px;background:#f1ece4;color:#1f1410;font-family:B;position:relative;overflow:hidden}
+p,h1,div,svg{position:absolute}
+.k{left:80px;top:97px;font:500 18px/22px J;letter-spacing:.08em;color:#94452a;display:flex;align-items:center;gap:12px}.k i{width:16px;height:16px;border-radius:5px;background:#2a1710}
+h1{left:80px;top:142px;font-size:103px;line-height:1.1;font-weight:700;letter-spacing:-.045em;white-space:nowrap}
+.t{left:80px;top:278px;font-size:35px;line-height:41px;font-weight:600;letter-spacing:-.02em;white-space:nowrap;color:#2a1710}
+svg{left:752px;top:69px;width:402px;height:402px}circle{mix-blend-mode:multiply}svg{fill:#1f1410}
+text{font:600 24px B;text-anchor:middle}
+.s{left:0;bottom:0;width:100%;height:72px;background:#ff6b3d;padding:0 80px;display:flex;justify-content:space-between;align-items:center;font-size:22px;font-weight:600}
+</style><p class=k><i></i><span data-en="AI PRODUCT ENGINEER">PRODUCT ENGINEER IA</span></p><h1>Kévin Joya</h1><p class=t data-en="From product needs to AI platforms<br>in production.">Des besoins produit aux plateformes IA<br>en production.</p>
+<svg viewBox="10 0 440 440"><circle cx=160 cy=150 r=129 fill=#ff6b3d /><circle cx=300 cy=150 r=129 fill=#f2a93b /><circle cx=230 cy=280 r=129 fill=#d6456b /><text x=100 y=140 data-en="Product">Produit</text><text x=362 y=140 data-en="AI">IA</text><text x=230 y=376 data-en="Front end">Front</text><text x=230 y=205 fill=#fbf5ec style="font:500 24px J">PE</text></svg>
+<div class=s><span data-en="Generative AI">IA générative</span><span>Agentic AI</span><span>Context engineering</span><span>RAG</span><span>Agent skills</span></div>
+<script>
+if (new URLSearchParams(location.search).get('lang') === 'en') {
+  for (const el of document.querySelectorAll('[data-en]')) el.innerHTML = el.dataset.en
+}
+</script>

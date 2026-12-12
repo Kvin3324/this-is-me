@@ -1,10 +1,9 @@
-import { content } from '../../data/content'
+import { useContent } from '../../i18n/LocaleContext'
 import { Section } from '../ui/Section'
 import styles from './Career.module.css'
 
-const { career } = content
-
 export function Career() {
+  const { career } = useContent()
   return (
     <Section id="parcours" title={career.title}>
       <ol className={styles.timeline}>

@@ -42,7 +42,7 @@ Pas de back-end, CMS, formulaire, i18n, mode sombre, analytics ni bibliothèque 
 ## Passe 3 (critique G à L)
 - Palette « lin et cacao » (choisie) : fond `#F1ECE4`, accent `#2A1710` (survol `#4A2E22`), traits `#DDD2C2`, pastilles `#E4DACB`. Toutes les couleurs passent par des variables CSS.
 - Celad Academy sans carte extérieure : posé sur le fond et séparé du reste par un trait ; seul le schéma reste encadré.
-- Le chiffre clé est intégré à la phrase : « utilisée par **plus de 700 utilisateurs** », en gras avec un surlignage ambre.
+- Le chiffre clé est intégré à la phrase : « utilisée par **plus de 700 utilisateurs** », en gras.
 - Parcours : intitulé du poste juste après le nom de l'entreprise.
 - Approche : un point sur la ligne, sans numéro.
 - IA générative : deux groupes, « Spécialités » et « Outils et pratiques ».

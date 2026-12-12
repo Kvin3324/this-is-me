@@ -1,10 +1,9 @@
-import { content } from '../../data/content'
+import { useContent } from '../../i18n/LocaleContext'
 import { Section } from '../ui/Section'
 import styles from './Approach.module.css'
 
-const { approach } = content
-
 export function Approach() {
+  const { approach } = useContent()
   return (
     <Section id="approche" title={approach.title} className="dark">
       <ol className={styles.steps}>

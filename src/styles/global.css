@@ -5,7 +5,6 @@
 }
 
 html {
-  scroll-behavior: smooth;
   scrollbar-color: var(--accent-h) var(--ground);
   -webkit-text-size-adjust: 100%;
 }
@@ -114,11 +113,19 @@ body {
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
+/* Fondu entre les pages française et anglaise, défilement doux vers les ancres. */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
   }
 
+  /* Classe ajoutée au premier clic (voir main.tsx). */
+  html.smooth {
+    scroll-behavior: smooth;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
   *,
   *::before,
   *::after {

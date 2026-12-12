@@ -11,6 +11,9 @@ const openMenu = async () => {
   return { user, button }
 }
 
+const englishLink = (role: 'banner' | 'dialog') =>
+  within(screen.getByRole(role)).getByRole('link', { name: 'EN – English version' })
+
 describe('Header', () => {
   it('toggles menu', async () => {
     const { button } = await openMenu()
@@ -70,5 +73,55 @@ describe('Header', () => {
       within(screen.getByRole('banner')).getByRole('link', { name: 'Kévin Joya' }),
     ).toHaveFocus()
     expect(document.body.style.overflow).toBe('')
+  })
+
+  it('language switch is reachable by keyboard in the open menu', async () => {
+    const { user } = await openMenu()
+    await user.tab({ shift: true })
+    expect(englishLink('dialog')).toHaveFocus()
+  })
+
+  it('language switch closes the menu', async () => {
+    const { user, button } = await openMenu()
+    await user.click(englishLink('dialog'))
+    expect(button).toHaveAttribute('aria-expanded', 'false')
+  })
+
+  it('language switch keeps the current section, contact included', () => {
+    let notify: (entries: Array<Partial<IntersectionObserverEntry>>) => void = () => {}
+    let notifyVisible = notify
+    vi.stubGlobal(
+      'IntersectionObserver',
+      class {
+        constructor(callback: typeof notify, options: IntersectionObserverInit) {
+          if (options.threshold) notifyVisible = callback
+          else notify = callback
+        }
+        observe = vi.fn()
+        disconnect = vi.fn()
+      },
+    )
+    const contact = document.createElement('footer')
+    contact.id = 'contact'
+    document.body.append(contact)
+    render(<Header />)
+    expect(englishLink('banner')).toHaveAttribute('href', '/en/')
+
+    for (const id of ['travaux', 'contact']) {
+      const target = document.createElement('section')
+      target.id = id
+      act(() => notify([{ isIntersecting: true, target }]))
+      expect(englishLink('banner')).toHaveAttribute('href', `/en/#${id}`)
+    }
+
+    const parcours = document.createElement('section')
+    parcours.id = 'parcours'
+    act(() => notify([{ isIntersecting: true, target: parcours }]))
+    act(() => notifyVisible([{ isIntersecting: true, target: contact }]))
+    expect(englishLink('banner')).toHaveAttribute('href', '/en/#contact')
+    expect(screen.getByRole('link', { name: 'Parcours' })).toHaveAttribute('aria-current', 'true')
+
+    contact.remove()
+    vi.unstubAllGlobals()
   })
 })

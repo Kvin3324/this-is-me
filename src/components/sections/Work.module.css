@@ -33,12 +33,8 @@
 }
 
 .key {
-  padding: 0 2px;
-  background: linear-gradient(transparent 58%, var(--amber) 58%);
   color: var(--text);
   font-weight: 700;
-  -webkit-box-decoration-break: clone;
-  box-decoration-break: clone;
 }
 
 .arch {

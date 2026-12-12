@@ -1,4 +1,4 @@
-import { content } from '../../data/content'
+import { useContent } from '../../i18n/LocaleContext'
 import { cx } from '../../utils/cx'
 import { Button } from '../ui/Button'
 import { ButtonGroup } from '../ui/ButtonGroup'
@@ -6,9 +6,8 @@ import { Icon } from '../ui/Icon'
 import styles from './Contact.module.css'
 import { VENN_CIRCLES, VENN_VIEWBOX } from './vennGeometry'
 
-const { contact, profiles, ui } = content
-
 export function Contact() {
+  const { contact, profiles, ui } = useContent()
   return (
     <footer className={cx('dark', styles.contact)} id="contact">
       <div className="wrap">
