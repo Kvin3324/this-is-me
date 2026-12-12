@@ -66,7 +66,7 @@ export const contentEn: Content = {
     steps: [
       {
         title: 'Scope',
-        text: 'I start from the need, not the tech: Jira backlog, Confluence documentation, trade-offs.',
+        text: 'I start with the need, not the tech: Jira backlog, Confluence documentation, trade-offs.',
       },
       {
         title: 'Design the AI',
@@ -74,7 +74,7 @@ export const contentEn: Content = {
       },
       {
         title: 'Ship',
-        text: 'FastAPI and PostgreSQL APIs, Next.js and TypeScript front end, Docker, Terraform, GitLab CI/CD.',
+        text: 'FastAPI and PostgreSQL back end, Next.js and TypeScript front end, Docker, Terraform, GitLab CI/CD.',
       },
       {
         title: 'Secure',
@@ -88,13 +88,13 @@ export const contentEn: Content = {
     featured: {
       meta: 'CELAD · 2026 – present',
       title: content.work.featured.title,
-      text: `Internal agentic LMS platform, enhanced with generative AI and used by ${KEY_FACT_MARKER}. I own the product end to end: requirements, backlog, architecture, deployment.`,
+      text: `Internal agentic LMS, enhanced with generative AI and used by ${KEY_FACT_MARKER}. I own the product end to end: requirements, backlog, architecture, deployment.`,
       keyFact: 'more than 700 people',
       tags: content.work.featured.tags,
       architecture: {
         label: 'Simplified architecture',
         summary:
-          'Simplified architecture: Next.js, React and TypeScript front end, then FastAPI and PostgreSQL API, then AI layer: chunking, embeddings, semantic search and Claude.',
+          'Simplified architecture: a Next.js, React and TypeScript front end, then a FastAPI and PostgreSQL API, then an AI layer: chunking, embeddings, semantic search and Claude.',
         layers: ['Front end · Next.js, React, TypeScript', 'API · FastAPI, PostgreSQL'],
         ai: {
           title: 'AI layer',
@@ -136,7 +136,7 @@ export const contentEn: Content = {
       'Prompt engineering',
       'Embeddings',
       'Structured JSON outputs',
-      'Few-shot',
+      'Few-shot prompting',
       'Semantic search',
       'Agentic coding',
       'Claude Code',
